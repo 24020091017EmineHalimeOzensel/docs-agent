@@ -1,0 +1,5 @@
+[fitness]
+# Eşik: error = yalnızca hata derlemeyi bozar | warning = uyarı da bozar | never = hiç bozmaz
+fail_on = "error"
+# Belgede kod biçiminde geçen ama bu deponun sınıfı olmayan harici adlar
+ignore = []

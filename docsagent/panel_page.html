@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sürekli Dokümantasyon</title>
+<style>
+  :root {
+    --bg: #e7e2d6;
+    --paper: #f6f3ec;
+    --card: #fffdf8;
+    --ink: #1b1916;
+    --muted: #6e675e;
+    --line: #d5cec2;
+    --green: #1e4638;
+    --green-soft: #dce8e2;
+    --red: #6e261e;
+    --red-soft: #f3ddd8;
+    --amber: #6d4a10;
+    --amber-soft: #f3e6c8;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    font: 15px/1.5 "Segoe UI", system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+  header {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    padding: 14px 20px;
+    background: var(--ink);
+    color: var(--paper);
+    flex-wrap: wrap;
+  }
+  .brand { min-width: 190px; }
+  .brand strong {
+    display: block;
+    font: 600 18px/1.2 "Palatino Linotype", Palatino, Georgia, serif;
+  }
+  .brand span { color: #b7b0a4; font-size: 12px; }
+  .ws, .run { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .ws { flex: 1; }
+  input[type="text"], select, textarea {
+    font: inherit;
+    color: var(--ink);
+    background: var(--card);
+    border: 1px solid var(--line);
+    padding: 7px 10px;
+  }
+  #path { flex: 1; min-width: 220px; }
+  button, .btn {
+    font: inherit;
+    border: 1px solid transparent;
+    background: transparent;
+    color: inherit;
+    padding: 7px 12px;
+    cursor: pointer;
+  }
+  header button { border-color: #4a453e; color: var(--paper); }
+  header button.solid, #go {
+    background: var(--paper);
+    color: var(--ink);
+    border-color: var(--paper);
+  }
+  button:disabled, .off { opacity: .4; pointer-events: none; }
+  label { display: flex; gap: 6px; align-items: center; font-size: 13px; color: #d4cdc2; }
+  #note {
+    margin: 0;
+    padding: 8px 20px;
+    background: #efeae1;
+    color: var(--muted);
+    font-size: 13px;
+    min-height: 36px;
+  }
+  .shell { display: flex; flex: 1; min-height: 0; }
+  nav {
+    width: 180px;
+    flex: none;
+    padding: 16px 10px;
+    border-right: 1px solid var(--line);
+  }
+  nav button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    color: var(--ink);
+    border-radius: 0;
+  }
+  nav button.on { background: var(--green-soft); color: var(--green); }
+  main { flex: 1; overflow: auto; padding: 28px 32px 64px; }
+  h1 {
+    font: 600 32px/1.15 "Palatino Linotype", Palatino, Georgia, serif;
+    margin: 0 0 16px;
+  }
+  h2 { font-size: 16px; margin: 22px 0 8px; }
+  .cards { display: flex; gap: 12px; flex-wrap: wrap; }
+  .card {
+    flex: 1;
+    min-width: 120px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    padding: 14px 16px;
+  }
+  .card b {
+    display: block;
+    font: 600 28px/1.1 "Palatino Linotype", Palatino, Georgia, serif;
+    color: var(--green);
+  }
+  .card span { color: var(--muted); font-size: 13px; }
+  .lead { font-size: 17px; margin: 18px 0; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
+  .btn {
+    border: 1px solid var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn.alt { background: transparent; color: var(--ink); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { border-bottom-color: var(--ink); font-weight: 600; }
+  .badge { display: inline-block; padding: 2px 8px; font-size: 11px; font-weight: 600; letter-spacing: .04em; }
+  .ok { background: var(--green-soft); color: var(--green); }
+  .err { background: var(--red-soft); color: var(--red); }
+  .warn { background: var(--amber-soft); color: var(--amber); }
+  .skip { background: #e6e1d6; color: #3f3a34; }
+  .bar { height: 8px; background: var(--green); }
+  .bw { width: 140px; }
+  .find, .doclist button, tr.pick {
+    width: 100%;
+    text-align: left;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink);
+    padding: 10px 8px;
+  }
+  .find small, .muted { color: var(--muted); }
+  .doclist button.on { background: var(--green-soft); }
+  .split { display: grid; grid-template-columns: 240px 1fr; gap: 20px; align-items: start; }
+  textarea {
+    width: 100%;
+    min-height: 480px;
+    font: 14px/1.5 Consolas, "Cascadia Mono", monospace;
+    background: #221f1b;
+    color: #f0ebe3;
+    border: 0;
+    padding: 16px;
+  }
+  .prose { max-width: 74ch; }
+  .prose pre { background: #221f1b; color: #f0ebe3; padding: 12px 14px; overflow: auto; }
+  .prose code { font-family: Consolas, monospace; background: #efeae1; padding: 0 .3em; }
+  .prose pre code { background: none; color: inherit; padding: 0; }
+  .prose table { margin: 12px 0; }
+  .prose img { max-width: 100%; background: #fff; border: 1px solid var(--line); }
+  .diff { font: 13px/1.45 Consolas, monospace; white-space: pre; overflow: auto; background: #221f1b; color: #f0ebe3; padding: 12px; }
+  .diff .a { color: #8fceab; }
+  .diff .d { color: #f0a598; }
+  .diff .h { color: #d7c4a3; }
+  .stage {
+    display: grid;
+    grid-template-columns: 160px 90px minmax(80px, 1fr) 220px;
+    gap: 10px;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .stage.skipped { opacity: .55; }
+  figure { margin: 0; }
+  figure img { width: 100%; background: #fff; border: 1px solid var(--line); }
+  figcaption { color: var(--muted); font-size: 13px; margin-top: 6px; }
+  @media (max-width: 900px) {
+    .shell { flex-direction: column; }
+    nav { width: auto; display: flex; overflow: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+    nav button { width: auto; }
+    .split, .stage { grid-template-columns: 1fr; }
+    main { padding: 20px 16px 48px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <strong>Sürekli Dokümantasyon</strong>
+    <span>Belge ile kod aynı hatta</span>
+  </div>
+  <div class="ws">
+    <button type="button" id="pre-self">Ajan</button>
+    <button type="button" id="pre-ex">Atölye</button>
+    <input id="path" type="text" spellcheck="false" aria-label="Depo yolu">
+    <button type="button" id="bind">Bağla</button>
+  </div>
+  <div class="run">
+    <label>Eşik
+      <select id="fail" aria-label="Eşik">
+        <option value="error">Hata durdurur</option>
+        <option value="warning">Uyarı da durdurur</option>
+        <option value="never">Yalnızca rapor</option>
+      </select>
+    </label>
+    <label><input id="pdf" type="checkbox" checked> PDF</label>
+    <button type="button" id="force">Yeniden üret</button>
+    <button type="button" id="go" class="solid">Çalıştır</button>
+  </div>
+</header>
+<p id="note"></p>
+<div class="shell">
+  <nav>
+    <button type="button" data-view="durum">Durum</button>
+    <button type="button" data-view="hat">Hat</button>
+    <button type="button" data-view="uygunluk">Uygunluk</button>
+    <button type="button" data-view="belgeler">Belgeler</button>
+    <button type="button" data-view="fark">Fark</button>
+    <button type="button" data-view="gecmis">Geçmiş</button>
+    <button type="button" data-view="mimari">Mimari</button>
+  </nav>
+  <main id="view"></main>
+</div>
+<script>
+const STAGE = {
+  collect: "Toplama", extract: "Kod çıkarımı", fitness: "Uygunluk",
+  diagrams: "Diyagram", merge: "Birleştirme", publish: "Yayın", gate: "Kapı"
+};
+const ST = { ran: ["ok", "Çalıştı"], skipped: ["skip", "Atlandı"], failed: ["err", "Durdu"] };
+let S = null;
+let view = "durum";
+let filter = "all";
+let docName = null;
+let mode = "preview";
+let busy = false;
+let histPick = null;
+let diagram = 0;
+let failTouched = false;
+let seenRoot = null;
+
+const $ = (id) => document.getElementById(id);
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, (c) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[c]));
+}
+function note(t) { $("note").textContent = t || ""; }
+function last() { return S && S.history.length ? S.history[S.history.length - 1] : null; }
+
+async function api(path, opt) {
+  const res = await fetch(path, opt);
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || "İstek tamamlanamadı");
+  return data;
+}
+
+function outcome(h) {
+  const bad = (h.stages || []).find((s) => s.status === "failed");
+  if (h.errors > 0) return "Kapı kapandı. Belgede, kodda karşılığı olmayan bir ad var.";
+  if (h.status !== "ok") return bad ? bad.detail : "Çalıştırma tamamlanamadı.";
+  if (h.warnings > 0) return "Kapı geçti. Koddaki bazı sınıfların adı belgede yok.";
+  return "Kapı geçti. Belge ile kod örtüşüyor.";
+}
+
+function findingButtons(items, limit) {
+  if (items == null) return "<p class='muted'>Bu kayıt bulgu listesini taşımıyor. Hattı bir kez çalıştırınca liste dolar.</p>";
+  const rows = items.filter((f) => filter === "all" || f.level === filter);
+  const shown = limit ? rows.slice(0, limit) : rows;
+  if (!items.length) return "<p>Sapma yok.</p>";
+  if (!shown.length) return "<p class='muted'>Bu süzgeçte kayıt yok.</p>";
+  return shown.map((f) => {
+    const cls = f.level === "error" ? "err" : "warn";
+    const label = f.level === "error" ? "Hata" : "Uyarı";
+    return `<button type="button" class="find" data-where="${esc(f.where)}"><span class="badge ${cls}">${label}</span> ${esc(f.message)} <small>${esc(f.where)}</small></button>`;
+  }).join("");
+}
+
+function viewDurum() {
+  const h = last();
+  if (!h) return "<h1>Durum</h1><p>Bu depoda kayıt yok. Hat çalışınca süre, kapsama ve sapma burada durur.</p>";
+  const cov = h.coverage == null ? "—" : "%" + Math.round(h.coverage * 100);
+  const files = Object.keys(h.diffs || {});
+  const changed = files.length ? `<p class="muted">Değişen belgeler: ${files.map(esc).join(", ")}</p>` : "";
+  return `<h1>Durum</h1>
+    <div class="cards">
+      <div class="card"><b>${Math.round(h.total_ms)}</b><span>milisaniye</span></div>
+      <div class="card"><b>${cov}</b><span>kapsama</span></div>
+      <div class="card"><b>${h.errors}</b><span>hata</span></div>
+      <div class="card"><b>${h.warnings}</b><span>uyarı</span></div>
+    </div>
+    <p class="lead">${esc(outcome(h))}</p>
+    ${changed}
+    ${findingButtons(h.findings, 4)}
+    <div class="row">
+      <button type="button" class="btn" id="open-site" ${S.hasSite ? "" : "disabled"}>Yayını aç</button>
+      <button type="button" class="btn alt" id="open-pdf" ${S.hasPdf ? "" : "disabled"}>PDF</button>
+      ${h.findings && h.findings.length > 4 ? '<button type="button" class="btn alt" data-go="uygunluk">Tüm bulgular</button>' : ""}
+    </div>`;
+}
+
+function viewHat() {
+  const h = last();
+  if (!h) return "<h1>Hat</h1><p>Henüz aşama yok.</p>";
+  const max = Math.max(...h.stages.map((s) => s.ms), 1);
+  const rows = h.stages.map((s) => {
+    const [cls, label] = ST[s.status] || ["skip", s.status];
+    return `<div class="stage ${s.status}">
+      <div><b>${esc(STAGE[s.name] || s.name)}</b><div class="muted">${esc(s.name)}</div></div>
+      <div><span class="badge ${cls}">${label}</span></div>
+      <div class="bw"><div class="bar" style="width:${Math.max(s.ms / max * 100, 2)}%"></div></div>
+      <div>${s.ms.toFixed(1)} ms<div class="muted">${esc(s.detail)}</div></div>
+    </div>`;
+  }).join("");
+  return `<h1>Hat</h1><p class="muted">Atlanan aşama yeniden üretilmedi; parmak izi aynıydı.</p>${rows}`;
+}
+
+function viewFit() {
+  const h = last();
+  const cov = h && h.coverage != null ? "%" + Math.round(h.coverage * 100) : "—";
+  return `<h1>Uygunluk</h1>
+    <p>Kapsama ${cov}. Hata, belgede geçen ve kodda olmayan addır. Uyarı, kodda olup belgede adı geçmeyen public sınıftır.</p>
+    <div class="row">
+      <button type="button" class="btn ${filter === "all" ? "" : "alt"}" data-filter="all">Tümü</button>
+      <button type="button" class="btn ${filter === "error" ? "" : "alt"}" data-filter="error">Hata</button>
+      <button type="button" class="btn ${filter === "warning" ? "" : "alt"}" data-filter="warning">Uyarı</button>
+      <button type="button" class="btn alt" id="report" ${h && h.findings ? "" : "disabled"}>Raporu indir</button>
+    </div>
+    ${h ? findingButtons(h.findings) : "<p>Henüz denetim yok.</p>"}`;
+}
+
+function viewDocs() {
+  if (!S.docs.length) return "<h1>Belgeler</h1><p>Bu deponun docs klasöründe Markdown veya AsciiDoc yok.</p>";
+  const list = S.docs.map((d) =>
+    `<button type="button" data-name="${esc(d.name)}" class="${d.name === docName ? "on" : ""}">${esc(d.title)}<div class="muted">${esc(d.name)}</div></button>`
+  ).join("");
+  const pub = `<a class="btn alt" id="pub" target="_blank">Yayındaki sayfa</a>`;
+  return `<h1>Belgeler</h1>
+    <div class="split">
+      <div class="doclist">${list}</div>
+      <div>
+        <div class="row">
+          <button type="button" class="btn ${mode === "preview" ? "" : "alt"}" id="mode-prev">Önizleme</button>
+          <button type="button" class="btn ${mode === "source" ? "" : "alt"}" id="mode-src">Kaynak</button>
+          <button type="button" class="btn alt" id="save">Kaydet</button>
+          <button type="button" class="btn" id="save-run">Kaydet ve çalıştır</button>
+          ${pub}
+        </div>
+        <div id="docpane"><p class="muted">Belge yükleniyor.</p></div>
+      </div>
+    </div>`;
+}
+
+function diffBlock(entry) {
+  const diffs = entry && entry.diffs ? entry.diffs : {};
+  const names = Object.keys(diffs);
+  if (!names.length) return "<p>Bu çalıştırmada belge değişmedi.</p>";
+  return names.map((name) => {
+    const d = diffs[name];
+    const body = d.new
+      ? "<p class='muted'>Yeni belge. Karşılaştırılacak önceki sürüm yok.</p>"
+      : `<pre class="diff">${diffHtml(d.text || "")}</pre>`;
+    return `<h2>${esc(name)}</h2>${body}`;
+  }).join("");
+}
+
+function diffHtml(text) {
+  return String(text).split("\n").map((line) => {
+    let c = "";
+    if (line.startsWith("@@") || line.startsWith("---") || line.startsWith("+++")) c = "h";
+    else if (line.startsWith("+")) c = "a";
+    else if (line.startsWith("-")) c = "d";
+    return `<span class="${c}">${esc(line)}</span>`;
+  }).join("\n");
+}
+
+function viewDiff() {
+  if (!S.history.length) return "<h1>Fark</h1><p>Henüz sürüm yok.</p>";
+  if (histPick == null) histPick = S.history.length - 1;
+  const options = S.history.map((h, i) =>
+    `<option value="${i}" ${i === histPick ? "selected" : ""}>${esc(h.time)} · ${h.status === "ok" ? "geçti" : "kapandı"}</option>`
+  ).join("");
+  return `<h1>Fark</h1>
+    <label>Çalıştırma <select id="diffsel">${options}</select></label>
+    ${diffBlock(S.history[histPick])}`;
+}
+
+function viewHist() {
+  if (!S.history.length) return "<h1>Geçmiş</h1><p>Henüz çalıştırma yok.</p>";
+  const rows = S.history.map((h, i) => {
+    const cls = h.status === "ok" ? "ok" : "err";
+    const label = h.status === "ok" ? "Geçti" : "Kapandı";
+    return `<tr class="pick" data-hist="${i}"><td>${i + 1}</td><td>${esc(h.time)}</td><td><span class="badge ${cls}">${label}</span></td><td>${Math.round(h.total_ms)} ms</td><td>${h.errors} / ${h.warnings}</td><td>${h.coverage == null ? "—" : "%" + Math.round(h.coverage * 100)}</td></tr>`;
+  }).join("");
+  let detail = "";
+  if (histPick != null && S.history[histPick]) {
+    const h = S.history[histPick];
+    detail = `<h2>${esc(h.time)}</h2>` + h.stages.map((s) =>
+      `<div class="stage"><div>${esc(STAGE[s.name] || s.name)}</div><div>${esc(s.status)}</div><div>${esc(s.detail)}</div><div>${s.ms.toFixed(1)} ms</div></div>`
+    ).join("") + diffBlock(h);
+  }
+  return `<h1>Geçmiş</h1>
+    <table><tr><th>#</th><th>Zaman</th><th>Sonuç</th><th>Süre</th><th>Hata / uyarı</th><th>Kapsama</th></tr>${rows}</table>
+    ${detail}`;
+}
+
+function viewArch() {
+  const items = S.diagrams || [];
+  if (!items.length) {
+    return "<h1>Mimari</h1><p>Bu depoda diyagram yok. Hat, kod değişince bileşen ve sınıf diyagramını üretir. Graphviz yoksa DOT dosyası yazılır, SVG üretilmez.</p>";
+  }
+  if (diagram >= items.length) diagram = 0;
+  const tabs = items.map((d, i) =>
+    `<button type="button" class="btn ${i === diagram ? "" : "alt"}" data-diagram="${i}">${esc(d.title)}</button>`
+  ).join("");
+  const current = items[diagram];
+  const body = current.kind === "svg"
+    ? `<figure><img src="${esc(current.url)}" alt="${esc(current.title)}"><figcaption>${esc(current.title)}</figcaption></figure>`
+    : `<p><a href="${esc(current.url)}" target="_blank">${esc(current.title)} dosyasını aç</a></p>`;
+  return `<h1>Mimari</h1><div class="row">${tabs}</div>${body}`;
+}
+
+const VIEWS = { durum: viewDurum, hat: viewHat, uygunluk: viewFit, belgeler: viewDocs, fark: viewDiff, gecmis: viewHist, mimari: viewArch };
+
+function paint() {
+  document.querySelectorAll("nav button").forEach((b) => b.classList.toggle("on", b.dataset.view === view));
+  $("go").disabled = busy;
+  $("force").disabled = busy;
+  $("bind").disabled = busy;
+  const h = last();
+  if (busy) note("Hat çalışıyor");
+  else if (h) note([h.status === "ok" ? "Son çalıştırma geçti" : "Son çalıştırma kapandı", h.time, Math.round(h.total_ms) + " ms", h.errors + " hata, " + h.warnings + " uyarı"].join("  ·  "));
+  else note("Bu depoda henüz çalıştırma yok");
+  $("view").innerHTML = VIEWS[view]();
+  bindView();
+}
+
+function bindView() {
+  document.querySelectorAll("[data-go]").forEach((b) => b.onclick = () => { view = b.dataset.go; paint(); });
+  document.querySelectorAll("[data-filter]").forEach((b) => b.onclick = () => { filter = b.dataset.filter; paint(); });
+  document.querySelectorAll(".find").forEach((b) => b.onclick = () => openFinding(b.dataset.where));
+  document.querySelectorAll("[data-name]").forEach((b) => b.onclick = () => { mode = "preview"; loadDoc(b.dataset.name); });
+  document.querySelectorAll("[data-hist]").forEach((b) => b.onclick = () => {
+    const i = Number(b.dataset.hist);
+    histPick = histPick === i ? null : i;
+    paint();
+  });
+  document.querySelectorAll("[data-diagram]").forEach((b) => b.onclick = () => { diagram = Number(b.dataset.diagram); paint(); });
+  const diffsel = $("diffsel");
+  if (diffsel) diffsel.onchange = () => { histPick = Number(diffsel.value); paint(); };
+  const site = $("open-site");
+  if (site) site.onclick = () => window.open("/site/index.html", "_blank");
+  const pdf = $("open-pdf");
+  if (pdf) pdf.onclick = () => window.open("/site/architecture.pdf", "_blank");
+  const report = $("report");
+  if (report) report.onclick = downloadReport;
+  const prev = $("mode-prev");
+  if (prev) prev.onclick = () => { mode = "preview"; loadDoc(docName); };
+  const src = $("mode-src");
+  if (src) src.onclick = () => { mode = "source"; loadDoc(docName, true); };
+  const save = $("save");
+  if (save) save.onclick = () => saveDoc(false);
+  const saveRun = $("save-run");
+  if (saveRun) saveRun.onclick = () => saveDoc(true);
+}
+
+function syncPublished() {
+  const link = $("pub");
+  const current = S.docs.find((d) => d.name === docName);
+  if (!link) return;
+  if (current && current.published) {
+    link.href = "/site/" + current.slug + ".html";
+    link.classList.remove("off");
+  } else {
+    link.removeAttribute("href");
+    link.classList.add("off");
+  }
+}
+
+async function loadDoc(name, edit) {
+  docName = name;
+  if (edit) mode = "source";
+  document.querySelectorAll("[data-name]").forEach((b) => b.classList.toggle("on", b.dataset.name === name));
+  syncPublished();
+  const pane = $("docpane");
+  if (!pane) return;
+  const d = await api("/api/doc?name=" + encodeURIComponent(name));
+  pane.innerHTML = mode === "source"
+    ? `<textarea id="src">${esc(d.text)}</textarea>`
+    : `<article class="prose">${d.html}</article>`;
+}
+
+async function openFinding(where) {
+  const hit = S.docs.find((d) => d.name === where || d.title === where);
+  if (!hit) { view = "uygunluk"; paint(); return; }
+  docName = hit.name;
+  view = "belgeler";
+  mode = "source";
+  paint();
+  await loadDoc(hit.name, true);
+}
+
+function downloadReport() {
+  const h = last();
+  if (!h || !h.findings) return;
+  const blob = new Blob([JSON.stringify({ time: h.time, coverage: h.coverage, findings: h.findings }, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "uygunluk.json";
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+async function saveDoc(andRun) {
+  const ta = $("src");
+  if (!ta) { mode = "source"; await loadDoc(docName, true); return; }
+  await api("/api/doc", {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name: docName, text: ta.value })
+  });
+  note("Kaydedildi");
+  if (andRun) await run(false);
+  else {
+    mode = "source";
+    await refresh();
+    if (view === "belgeler") await loadDoc(docName, true);
+  }
+}
+
+async function run(force) {
+  if (busy) return;
+  busy = true;
+  paint();
+  try {
+    const data = await api("/api/run", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ force, pdf: $("pdf").checked, failOn: $("fail").value })
+    });
+    await refresh();
+    const tail = data.ok ? "Kapı geçti" : "Kapı kapandı";
+    note(tail + "  ·  " + Math.round(data.totalMs) + " ms  ·  " + data.findings.filter((f) => f.level === "error").length + " hata");
+  } catch (e) {
+    note(e.message);
+  } finally {
+    busy = false;
+    paint();
+    if (view === "belgeler" && docName) await loadDoc(docName, mode === "source");
+  }
+}
+
+async function bindPath(path) {
+  await api("/api/open", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ path })
+  });
+  docName = null;
+  mode = "preview";
+  histPick = null;
+  diagram = 0;
+  view = "durum";
+  failTouched = false;
+  await refresh();
+}
+
+async function refresh() {
+  S = await api("/api/status");
+  const path = $("path");
+  if (document.activeElement !== path) path.value = S.root;
+  if (S.root !== seenRoot) { seenRoot = S.root; failTouched = false; }
+  if (!failTouched) $("fail").value = S.failOn || "error";
+  $("pre-self").disabled = !S.presets.some((p) => p.id === "self");
+  $("pre-ex").disabled = !S.presets.some((p) => p.id === "atolyem");
+  $("pre-self").classList.toggle("solid", S.preset === "self");
+  $("pre-ex").classList.toggle("solid", S.preset === "atolyem");
+  if (docName && !S.docs.some((d) => d.name === docName)) docName = null;
+  if (!docName && S.docs[0]) docName = S.docs[0].name;
+  paint();
+}
+
+$("go").onclick = () => run(false);
+$("force").onclick = () => run(true);
+$("bind").onclick = () => bindPath($("path").value).catch((e) => note(e.message));
+$("fail").onchange = () => { failTouched = true; };
+$("pre-self").onclick = () => {
+  const p = S.presets.find((x) => x.id === "self");
+  if (p) bindPath(p.path).catch((e) => note(e.message));
+};
+$("pre-ex").onclick = () => {
+  const p = S.presets.find((x) => x.id === "atolyem");
+  if (p) bindPath(p.path).catch((e) => note(e.message));
+};
+document.querySelectorAll("nav button").forEach((b) => b.onclick = () => {
+  view = b.dataset.view;
+  paint();
+  if (view === "belgeler" && docName) loadDoc(docName, mode === "source");
+});
+$("path").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") bindPath($("path").value).catch((err) => note(err.message));
+});
+refresh().catch((e) => note(e.message));
+</script>
+</body>
+</html>

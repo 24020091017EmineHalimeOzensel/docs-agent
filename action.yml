@@ -1,0 +1,30 @@
+name: "Sürekli Dokümantasyon Ajanı"
+description: "Mimari dokümantasyonu (Markdown/AsciiDoc) koddan çıkarılan diyagramlarla birleştirir, belge-kod tutarlılığını denetler ve site olarak üretir."
+inputs:
+  docs:
+    description: "Belge klasörü"
+    default: "docs"
+  out:
+    description: "Çıktı klasörü"
+    default: "site"
+  python-version:
+    description: "Python sürümü"
+    default: "3.12"
+runs:
+  using: "composite"
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: ${{ inputs.python-version }}
+    - name: Graphviz (isteğe bağlı, daha güzel diyagramlar; yoksa yerleşik SVG kullanılır)
+      shell: bash
+      run: sudo apt-get install -y graphviz || true
+    - name: Kur
+      shell: bash
+      run: pip install "${{ github.action_path }}"
+    - name: Geçmişi geri yükle için dizin
+      shell: bash
+      run: mkdir -p .docs-agent
+    - name: Üret
+      shell: bash
+      run: docsagent run --docs "${{ inputs.docs }}" --out "${{ inputs.out }}"

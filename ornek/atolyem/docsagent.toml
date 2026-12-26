@@ -1,0 +1,3 @@
+[fitness]
+fail_on = "error"
+ignore = []

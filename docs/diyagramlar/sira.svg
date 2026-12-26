@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 520" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="980" height="520" fill="#f6f3ec"/>
+  <g font-size="13" fill="#1b1916" text-anchor="middle">
+    <rect x="24" y="24" width="140" height="36" fill="#fffdf8" stroke="#1b1916"/>
+    <text x="94" y="47">Geliştirici</text>
+    <rect x="214" y="24" width="140" height="36" fill="#fffdf8" stroke="#1b1916"/>
+    <text x="284" y="47">Pipeline</text>
+    <rect x="404" y="24" width="150" height="36" fill="#fffdf8" stroke="#1b1916"/>
+    <text x="479" y="47">FitnessStage</text>
+    <rect x="604" y="24" width="150" height="36" fill="#fffdf8" stroke="#1b1916"/>
+    <text x="679" y="47">PublishStage</text>
+    <rect x="804" y="24" width="150" height="36" fill="#fffdf8" stroke="#1b1916"/>
+    <text x="879" y="47">GateStage</text>
+  </g>
+  <g stroke="#9a9286" stroke-dasharray="4 5">
+    <path d="M94 60 v430"/>
+    <path d="M284 60 v430"/>
+    <path d="M479 60 v430"/>
+    <path d="M679 60 v430"/>
+    <path d="M879 60 v430"/>
+  </g>
+  <g fill="#1e4638" stroke="#1e4638">
+    <rect x="278" y="88" width="12" height="360" fill="#dce8e2" stroke="none"/>
+    <rect x="473" y="130" width="12" height="70" fill="#dce8e2" stroke="none"/>
+    <rect x="673" y="250" width="12" height="50" fill="#dce8e2" stroke="none"/>
+    <rect x="873" y="340" width="12" height="50" fill="#dce8e2" stroke="none"/>
+  </g>
+  <g font-size="12" fill="#1b1916">
+    <path d="M94 100 H278" stroke="#1b1916" fill="none" marker-end="url(#a)"/>
+    <text x="150" y="94">çalıştır</text>
+    <path d="M290 140 H473" stroke="#1b1916" fill="none"/>
+    <text x="340" y="134">check</text>
+    <path d="M473 190 H290" stroke="#1b1916" fill="none" stroke-dasharray="5 4"/>
+    <text x="340" y="184">bulgular</text>
+    <path d="M290 260 H673" stroke="#1b1916" fill="none"/>
+    <text x="430" y="254">publish</text>
+    <path d="M290 350 H873" stroke="#1b1916" fill="none"/>
+    <text x="520" y="344">execute</text>
+    <path d="M873 400 H94" stroke="#1b1916" fill="none" stroke-dasharray="5 4"/>
+    <text x="430" y="394">eşik aşılırsa başarısız</text>
+  </g>
+  <polygon points="270,96 278,100 270,104" fill="#1b1916"/>
+  <polygon points="465,136 473,140 465,144" fill="#1b1916"/>
+  <polygon points="298,186 290,190 298,194" fill="#1b1916"/>
+  <polygon points="665,256 673,260 665,264" fill="#1b1916"/>
+  <polygon points="865,346 873,350 865,354" fill="#1b1916"/>
+  <polygon points="102,396 94,400 102,404" fill="#1b1916"/>
+</svg>

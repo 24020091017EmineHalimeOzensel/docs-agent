@@ -1,0 +1,48 @@
+name: docs
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: sudo apt-get update && sudo apt-get install -y graphviz
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q
+      - name: Sürüm geçmişi önbelleği (artımlı üretim + panel)
+        uses: actions/cache@v4
+        with:
+          path: |
+            .docs-agent
+            site/versions
+          key: docs-agent-${{ github.run_id }}
+          restore-keys: docs-agent-
+      - name: Dokümantasyonu üret (mimari uygunluk ihlalinde başarısız olur)
+        run: python -m docsagent run
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: docs-site
+          path: site
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: site
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/deploy-pages@v4

@@ -1,0 +1,14 @@
+= Kullanım
+
+Program, depo kökünden tek komutla örnek bir işi yürütür.
+
+----
+python -m atolyem
+----
+
+Komut iş emrini açar, parçayı ayırır, işi bir adım ilerletir ve fatura toplamını yazar.
+
+== Kayıtlar
+
+* `IsEmri` müşteri ve iş tanımını tutar
+* `FaturaTaslagi` kalemleri toplar

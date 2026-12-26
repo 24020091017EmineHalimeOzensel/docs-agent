@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sürekli Dokümantasyon Ajanı</title>
+<style>
+  :root { --ink:#1b1916; --paper:#f6f3ec; --muted:#6e675e; --green:#1e4638; --line:#d5cec2; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #e7e2d6; color: var(--ink); font: 20px/1.45 "Segoe UI", sans-serif; }
+  .slide {
+    display: none;
+    min-height: 100vh;
+    padding: 72px 80px 96px;
+    background: var(--paper);
+  }
+  .slide.on { display: flex; flex-direction: column; }
+  h1 { font: 600 54px/1.1 "Palatino Linotype", Palatino, Georgia, serif; margin: 0 0 18px; max-width: 16ch; }
+  h2 { font: 600 22px/1.3 "Palatino Linotype", Palatino, Georgia, serif; margin: 0 0 8px; }
+  p { max-width: 38em; margin: 0 0 12px; }
+  ul { margin: 8px 0 0; padding-left: 1.1em; max-width: 40em; }
+  li { margin: 6px 0; }
+  table { border-collapse: collapse; margin-top: 12px; font-size: 18px; }
+  th, td { text-align: left; padding: 8px 18px 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .kicker { color: var(--green); letter-spacing: .08em; font-size: 13px; text-transform: uppercase; margin-bottom: 18px; }
+  .foot { margin-top: auto; color: var(--muted); font-size: 14px; }
+  .who { color: var(--muted); margin-top: 28px; }
+  nav {
+    position: fixed; left: 0; right: 0; bottom: 0;
+    display: flex; gap: 8px; align-items: center;
+    padding: 12px 20px; background: var(--ink); color: var(--paper);
+  }
+  button {
+    font: inherit; font-size: 14px; color: var(--paper);
+    background: transparent; border: 1px solid #4a453e; padding: 6px 12px; cursor: pointer;
+  }
+  button.on { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+  #count { margin-left: auto; font-size: 13px; color: #b7b0a4; }
+  code { font-family: Consolas, monospace; font-size: .92em; }
+  @media print {
+    nav { display: none; }
+    .slide { display: flex !important; break-after: page; min-height: 100vh; }
+  }
+  @media (max-width: 800px) {
+    .slide { padding: 32px 20px 88px; }
+    h1 { font-size: 36px; }
+  }
+</style>
+</head>
+<body>
+<section class="slide on">
+  <div class="kicker">Yazılım Mimarisi ve Tasarımı</div>
+  <h1>Sürekli Dokümantasyon Ajanı</h1>
+  <p>Belge ile kod aynı hatta kalır. Hat üretir, sapmayı denetler, değişeni yayınlar.</p>
+  <p class="who">Emine Halime Özensel</p>
+  <div class="foot">Docs-as-Code pipeline ve paneli</div>
+</section>
+<section class="slide">
+  <div class="kicker">Sorun</div>
+  <h1>Belge koddan kopunca inceleme geç kalır</h1>
+  <p>Sınıf değişir, mimari belge yerinde kalır. Fark, biri siteyi okuyunca ortaya çıkar. El ile karşılaştırma her sürümde tekrarlanır ve atlanır.</p>
+</section>
+<section class="slide">
+  <div class="kicker">Hat</div>
+  <h1>Yedi aşama, tek sıra</h1>
+  <ul>
+    <li>Toplama — Markdown ve AsciiDoc</li>
+    <li>Kod çıkarımı — modül grafiği ve public sınıflar</li>
+    <li>Uygunluk — belge ile kod</li>
+    <li>Diyagram — bileşen ve sınıf</li>
+    <li>Birleştirme — tek site modeli</li>
+    <li>Yayın — HTML ve PDF</li>
+    <li>Kapı — eşik aşılırsa çalıştırma durur</li>
+  </ul>
+</section>
+<section class="slide">
+  <div class="kicker">Uygunluk</div>
+  <h1>İki kural</h1>
+  <p>Hata: belgede geçen sınıf veya metot kodda yoktur. Uyarı: koddaki public sınıf hiçbir belgede geçmez.</p>
+  <p>Atölye deposunda teslim kaydı belgede kalmıştır, parça deposu ise kodda belgesizdir. Kapı bu yüzden kapanır.</p>
+</section>
+<section class="slide">
+  <div class="kicker">Ölçüm</div>
+  <h1>Yalnızca değişen bölüm yeniden üretilir</h1>
+  <p>Her girdi dosyasının parmak izi saklanır. Kod değişmediyse diyagram atlanır, çıktı aynıysa yayın atlanır. Her aşamanın süresi kayda geçer. Belge farkı, önceki anlık görüntü ile bu sürüm arasındadır.</p>
+</section>
+<section class="slide">
+  <div class="kicker">Tasarım</div>
+  <h1>Dört karar</h1>
+  <table>
+    <tr><th>Karar</th><th>Karşılığı</th></tr>
+    <tr><td>Kaynak biçimi</td><td><code>MarkdownAdapter</code>, <code>AsciiDocAdapter</code></td></tr>
+    <tr><td>Belge ağacı</td><td><code>Section</code>, <code>Paragraph</code></td></tr>
+    <tr><td>Aşama iskeleti</td><td><code>Stage.run</code>, aşama yalnızca <code>execute</code> yazar</td></tr>
+    <tr><td>Çıktı biçimi</td><td><code>HtmlPublisher</code>, <code>PdfPublisher</code></td></tr>
+  </table>
+</section>
+<section class="slide">
+  <div class="kicker">Panel</div>
+  <h1>Hat buradan yürür</h1>
+  <ul>
+    <li>Depo seçilir, eşik ve PDF bu çalıştırma için verilir</li>
+    <li>Aşamaların süresi ve atlanan adımlar görünür</li>
+    <li>Bulguya basınca ilgili belgenin kaynağı açılır</li>
+    <li>Kaynak kaydedilir, hat yeniden koşar</li>
+    <li>Geçmiş çalıştırma ve sürüm farkı durur</li>
+  </ul>
+</section>
+<section class="slide">
+  <div class="kicker">CI</div>
+  <h1>Sapma varsa adım kırmızı olur</h1>
+  <p>Her push'ta testler, ardından hat çalışır. Uygunluk eşiği aşılırsa yayın başarısız sayılır. Üretilen site artifact olarak saklanır. Aynı komut geliştiricinin makinesinde de panelde de geçerlidir.</p>
+</section>
+<section class="slide">
+  <div class="kicker">Sınır</div>
+  <h1>Ne okur, ne ister</h1>
+  <ul>
+    <li>Python kaynakları</li>
+    <li>Markdown ve AsciiDoc</li>
+    <li>Diyagram için Graphviz, PDF için Edge veya Chrome</li>
+    <li>Biri yoksa hat kalan çıktıyı üretir ve bunu yazar</li>
+  </ul>
+  <p><code>python -m docsagent panel</code></p>
+  <div class="foot">Sunum 9 slayt. Ok tuşları slayt değiştirir.</div>
+</section>
+<nav>
+  <button type="button" id="prev">Önceki</button>
+  <button type="button" id="next">Sonraki</button>
+  <button type="button" id="print">Yazdır</button>
+  <span id="dots"></span>
+  <span id="count"></span>
+</nav>
+<script>
+const slides = [...document.querySelectorAll(".slide")];
+let i = 0;
+const dots = document.getElementById("dots");
+slides.forEach((_, n) => {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.textContent = String(n + 1);
+  b.onclick = () => show(n);
+  dots.appendChild(b);
+});
+function show(n) {
+  i = (n + slides.length) % slides.length;
+  slides.forEach((s, k) => s.classList.toggle("on", k === i));
+  [...dots.children].forEach((b, k) => b.classList.toggle("on", k === i));
+  document.getElementById("count").textContent = (i + 1) + " / " + slides.length;
+}
+document.getElementById("prev").onclick = () => show(i - 1);
+document.getElementById("next").onclick = () => show(i + 1);
+document.getElementById("print").onclick = () => window.print();
+document.addEventListener("keydown", (e) => {
+  if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); show(i + 1); }
+  if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); show(i - 1); }
+  if (e.key === "Home") show(0);
+  if (e.key === "End") show(slides.length - 1);
+});
+show(0);
+</script>
+</body>
+</html>

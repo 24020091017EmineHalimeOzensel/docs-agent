@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 520" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="920" height="520" fill="#f6f3ec"/>
+  <rect x="210" y="36" width="500" height="448" fill="none" stroke="#1b1916" stroke-width="1.5"/>
+  <text x="460" y="64" text-anchor="middle" font-size="15" fill="#1b1916">Sürekli Dokümantasyon Ajanı</text>
+
+  <ellipse cx="460" cy="140" rx="118" ry="36" fill="#fffdf8" stroke="#1b1916"/>
+  <text x="460" y="145" text-anchor="middle" font-size="14" fill="#1b1916">Belgeyi düzenle</text>
+  <ellipse cx="460" cy="240" rx="118" ry="36" fill="#fffdf8" stroke="#1b1916"/>
+  <text x="460" y="245" text-anchor="middle" font-size="14" fill="#1b1916">Hattı çalıştır</text>
+  <ellipse cx="460" cy="340" rx="118" ry="36" fill="#fffdf8" stroke="#1b1916"/>
+  <text x="460" y="345" text-anchor="middle" font-size="14" fill="#1b1916">Sapmayı denetle</text>
+  <ellipse cx="460" cy="430" rx="118" ry="36" fill="#fffdf8" stroke="#1b1916"/>
+  <text x="460" y="435" text-anchor="middle" font-size="14" fill="#1b1916">Yayını oku</text>
+
+  <g fill="none" stroke="#1b1916" stroke-width="1.4">
+    <circle cx="92" cy="150" r="16"/>
+    <path d="M92 166 v42 M68 184 h48 M92 208 l-18 28 M92 208 l18 28"/>
+    <circle cx="92" cy="360" r="16"/>
+    <path d="M92 376 v42 M68 394 h48 M92 418 l-18 28 M92 418 l18 28"/>
+    <circle cx="828" cy="400" r="16"/>
+    <path d="M828 416 v42 M804 434 h48 M828 458 l-18 28 M828 458 l18 28"/>
+  </g>
+  <text x="92" y="262" text-anchor="middle" font-size="13" fill="#1b1916">Geliştirici</text>
+  <text x="92" y="472" text-anchor="middle" font-size="13" fill="#1b1916">CI</text>
+  <text x="828" y="512" text-anchor="middle" font-size="13" fill="#1b1916">Okuyucu</text>
+
+  <g stroke="#1e4638" stroke-width="1.3" fill="none">
+    <path d="M120 168 L342 140"/>
+    <path d="M120 190 L342 236"/>
+    <path d="M120 210 L342 332"/>
+    <path d="M120 400 L342 246"/>
+    <path d="M800 430 L578 430"/>
+  </g>
+</svg>

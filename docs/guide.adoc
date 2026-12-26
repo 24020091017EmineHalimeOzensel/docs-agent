@@ -1,0 +1,34 @@
+= Kullanım Kılavuzu
+
+Ajan, depo kökünde tek komutla çalışır.
+
+== Kurulum
+
+----
+pip install -r requirements.txt
+----
+
+Diyagramlar için Graphviz, PDF için Edge veya Chrome gerekir. Biri yoksa araç ilgili çıktıyı atlar ve bunu belirtir.
+
+== Çalıştırma
+
+----
+python -m docsagent panel
+python -m docsagent run
+python -m docsagent run --no-pdf
+python -m docsagent run --root ../baska-depo --docs docs --fail-on never
+----
+
+`panel` aynı hattı tarayıcıda açar. Depo yolu, eşik ve PDF seçimi oradan verilir.
+
+* `--no-pdf` PDF üretimini atlar
+* `--force` önbelleği yok sayıp her şeyi yeniden üretir
+* `--fail-on` derlemeyi bozan eşiği komut satırından belirler
+
+== Yapılandırma
+
+Eşik ve yok sayılacak adlar `docsagent.toml` dosyasında tutulur.
+
+* *error* yalnızca hatalar derlemeyi bozar
+* *warning* uyarılar da bozar
+* *never* hiçbir bulgu derlemeyi bozmaz
